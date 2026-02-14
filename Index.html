@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mimi ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background:
+    radial-gradient(circle at center, rgba(0,0,0,.2), rgba(0,0,0,.75)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=3840&q=95");
+  background-size: cover;
+  background-position: center;
+  font-family: 'Inter', sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 34px;
+  padding: 60px 50px;
+  max-width: 640px;
+  width: 92%;
+  box-shadow: 0 45px 130px rgba(0,0,0,.7);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease;
+  position: absolute;
+}
+
+.card.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  opacity: .9;
+  margin-bottom: 45px;
+}
+
+.buttons {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+button {
+  padding: 16px 42px;
+  border-radius: 50px;
+  border: none;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+#yesBtn {
+  background: #ff5c8a;
+  color: white;
+  box-shadow: 0 0 30px rgba(255,92,138,.6);
+  animation: pulse 2.2s infinite;
+}
+
+#yesBtn:hover { transform: scale(1.12); }
+
+#noBtn {
+  background: white;
+  color: #ff5c8a;
+  position: absolute;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+p {
+  font-size: 1.12rem;
+  line-height: 1.9;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+p.show { opacity: 1; }
+
+.divider {
+  width: 80px;
+  height: 2px;
+  background: rgba(255,255,255,.65);
+  margin: 35px auto;
+}
+
+.photo {
+  width: 100%;
+  border-radius: 22px;
+  margin-top: 30px;
+  opacity: 0;
+  transform: scale(.96);
+  transition: all 2s ease;
+}
+
+.photo.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#ending h1 {
+  font-size: 3.8rem;
+  color: #ffb3c6;
+  text-shadow: 0 0 40px rgba(255,179,198,.9);
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  animation: floatUp 10s ease-out forwards;
+  opacity: .85;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card active" id="question">
+  <h1>Mimi</h1>
+  <div class="subtitle">Will you be my Valentine?</div>
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<div class="card" id="message">
+  <h1>❤️</h1>
+  <div class="divider"></div>
+
+  <p id="line1">Mimi, I love you more deeply than I’ve ever known how to express.</p>
+  <p id="line2">You’ve changed my life in ways that feel quiet, powerful, and lasting.</p>
+  <p id="line3">Because of you, I feel calmer, happier, and more myself.</p>
+  <p id="line4"><strong>I choose you — today, and always.</strong></p>
+
+  <img src="photo.jpg" class="photo" id="photo">
+</div>
+
+<div class="card" id="ending">
+  <h1>She Said YES ❤️</h1>
+  <div class="divider"></div>
+  <p class="show">Happy Valentine’s Day 💖</p>
+</div>
+
+<audio id="song">
+  <source src="ordinary.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const song = document.getElementById("song");
+
+let tries = 0;
+let hearts;
+
+yesBtn.onclick = () => {
+  song.load();
+  song.play().catch(()=>{});
+
+  switchCard("question", "message");
+  startHearts();
+
+  setTimeout(() => showLine("line1"), 1500);
+  setTimeout(() => showLine("line2"), 3200);
+  setTimeout(() => showLine("line3"), 4900);
+  setTimeout(() => showLine("line4"), 6600);
+  setTimeout(() => document.getElementById("photo").classList.add("show"), 8200);
+
+  setTimeout(() => {
+    stopHearts();
+    switchCard("message", "ending");
+  }, 12000);
+};
+
+function switchCard(from, to) {
+  document.getElementById(from).classList.remove("active");
+  setTimeout(() => document.getElementById(to).classList.add("active"), 500);
+}
+
+function showLine(id) {
+  document.getElementById(id).classList.add("show");
+}
+
+function moveNo() {
+  if (++tries > 3) {
+    noBtn.innerText = "Okay fine 😌";
+    return;
+  }
+  noBtn.style.transform =
+    `translate(${Math.random()*140-70}px,${Math.random()*80-40}px)`;
+}
+
+noBtn.onmouseenter = moveNo;
+noBtn.onclick = moveNo;
+
+function startHearts() {
+  hearts = setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = Math.random() > .5 ? "❤️" : "✨";
+    h.style.left = Math.random()*100+"vw";
+    h.style.fontSize = Math.random()*22+14+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),10000);
+  }, 350);
+}
+
+function stopHearts() {
+  clearInterval(hearts);
+}
+</script>
+
+</body>
+</html>
